@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/config/imposto")
+@RequestMapping("/api/configuracoes/impostos")
 @Validated
 public class ConfiguracaoImpostoController {
 
@@ -39,7 +39,7 @@ public class ConfiguracaoImpostoController {
 
     }
 
-    @GetMapping("/historico")
+    @GetMapping
     public List<ConfiguracaoImposto> buscarHistorico() {
 
         return configuracaoImpostoService.buscarHistorico();
