@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/despesas/operacionais")
+@RequestMapping("/api/despesas/operacionais")
 public class DespesaOperacionalController {
 
     private final DespesaOperacionalService despesaOperacionalService;
@@ -36,8 +36,7 @@ public class DespesaOperacionalController {
         return despesaOperacionalService.buscarPorPeriodo(mes, ano);
     }
 
-    @GetMapping("/historico")
-
+    @GetMapping
     public List<DespesaOperacional> buscarHistorico() {
 
         return despesaOperacionalService.buscarHistorico();
