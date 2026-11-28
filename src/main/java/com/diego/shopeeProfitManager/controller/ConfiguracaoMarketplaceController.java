@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/config/marketplace")
+@RequestMapping("/api/configuracoes/marketplaces")
 public class ConfiguracaoMarketplaceController {
 
     private final ConfiguracaoMarketplaceService configuracaoMarketplaceService;
@@ -36,7 +36,7 @@ public class ConfiguracaoMarketplaceController {
         return configuracaoMarketplaceService.buscarPorPeriodo(mes, ano);
     }
 
-    @GetMapping("/historico")
+    @GetMapping
     public List<ConfiguracaoMarketplace> buscarHistorico() {
         return configuracaoMarketplaceService.buscarHistorico();
     }
