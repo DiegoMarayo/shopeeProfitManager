@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/fechamentos")
+@RequestMapping("/api/fechamentos")
 public class FechamentoMensalController {
 
     private final FechamentoMensalService fechamentoMensalService;
@@ -28,7 +28,7 @@ public class FechamentoMensalController {
         return fechamentoMensalService.buscarFechamentoPorPeriodo(mes, ano);
     }
 
-    @GetMapping("/historico")
+    @GetMapping
     public List<FechamentoMensal> buscarHistoricoFechamentos() {
 
         return fechamentoMensalService.buscarHistoricoFechamentos();
