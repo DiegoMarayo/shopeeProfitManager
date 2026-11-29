@@ -1,6 +1,8 @@
 package com.diego.shopeeProfitManager.exception;
 
 import java.time.LocalDateTime;
+import java.util.Map;
+
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.http.HttpStatus;
@@ -98,6 +100,20 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(EmailCadastradoException.class)
+    public ResponseEntity<Map<String, String>> tratarEmailDuplicado(
+            EmailCadastradoException exception) {
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("mensagem", exception.getMessage()));
+    }
+
+    @ExceptionHandler(CredenciaisInvalidasException.class)
+    public ResponseEntity<Map<String, String>> tratarCredenciaisInvalidas(
+            CredenciaisInvalidasException exception) {
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("mensagem", exception.getMessage()));
     }
 
 }
