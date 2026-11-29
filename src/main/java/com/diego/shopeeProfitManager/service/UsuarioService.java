@@ -1,6 +1,7 @@
 package com.diego.shopeeProfitManager.service;
 
 import com.diego.shopeeProfitManager.dto.CadastroUsuarioDTO;
+import com.diego.shopeeProfitManager.dto.LoginResponseDTO;
 import com.diego.shopeeProfitManager.dto.LoginUsuarioDTO;
 import com.diego.shopeeProfitManager.dto.UsuarioResponseDTO;
 import com.diego.shopeeProfitManager.exception.CredenciaisInvalidasException;
@@ -15,10 +16,14 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, BCryptPasswordEncoder passwordEncoder) {
+    public UsuarioService(UsuarioRepository usuarioRepository,
+                          BCryptPasswordEncoder passwordEncoder,
+                          JwtService jwtService) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     public UsuarioResponseDTO cadastrarUsuario(CadastroUsuarioDTO dados) {
@@ -44,7 +49,7 @@ public class UsuarioService {
         );
     }
 
-    public UsuarioResponseDTO autenticarUsuario(LoginUsuarioDTO dados) {
+    public LoginResponseDTO autenticarUsuario(LoginUsuarioDTO dados) {
 
         Usuario usuario = usuarioRepository.findByEmail(dados.getEmail())
                 .orElseThrow(() -> new CredenciaisInvalidasException("E-mail ou senha inválidos."));
@@ -57,12 +62,21 @@ public class UsuarioService {
             throw new CredenciaisInvalidasException("E-mail ou senha inválidos.");
         }
 
-        return new UsuarioResponseDTO(
+        String token = jwtService.gerarToken(usuario.getEmail());
+
+        UsuarioResponseDTO usuarioResponse = new UsuarioResponseDTO(
                 usuario.getId(),
                 usuario.getNome(),
                 usuario.getEmail(),
                 usuario.getAtivo(),
                 usuario.getDataCadastro()
+        );
+
+        return new LoginResponseDTO(
+                token,
+                "Bearer",
+                86400000L,
+                usuarioResponse
         );
     }
 

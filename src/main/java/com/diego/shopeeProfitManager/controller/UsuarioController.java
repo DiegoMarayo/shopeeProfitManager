@@ -1,6 +1,7 @@
 package com.diego.shopeeProfitManager.controller;
 
 import com.diego.shopeeProfitManager.dto.CadastroUsuarioDTO;
+import com.diego.shopeeProfitManager.dto.LoginResponseDTO;
 import com.diego.shopeeProfitManager.dto.LoginUsuarioDTO;
 import com.diego.shopeeProfitManager.dto.UsuarioResponseDTO;
 import com.diego.shopeeProfitManager.service.UsuarioService;
@@ -32,10 +33,10 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UsuarioResponseDTO> autenticarUsuario(
+    public ResponseEntity<LoginResponseDTO> autenticarUsuario(
             @Valid @RequestBody LoginUsuarioDTO dados) {
 
-        UsuarioResponseDTO usuario = usuarioService.autenticarUsuario(dados);
+        LoginResponseDTO usuario = usuarioService.autenticarUsuario(dados);
 
         return ResponseEntity.ok(usuario);
     }
