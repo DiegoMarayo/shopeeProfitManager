@@ -23,7 +23,9 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                         "/api/usuarios/cadastro",
-                        "/api/usuarios/login"
+                        "/api/usuarios/login",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**"
                 ).permitAll()
                 .anyRequest().authenticated()
         );
